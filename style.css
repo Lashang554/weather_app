@@ -107,6 +107,33 @@ body {
     color: var(--muted);
 }
 
+.unit-toggle {
+    width: fit-content;
+    display: flex;
+    gap: 4px;
+    margin: 2px auto 0;
+    padding: 4px;
+    border: 1px solid rgba(18, 48, 43, 0.12);
+    border-radius: 8px;
+    background: var(--panel-soft);
+}
+
+.unit-btn {
+    min-width: 46px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.unit-btn.is-active {
+    background: var(--accent);
+    color: #ffffff;
+}
+
 .city-date-section {
     margin-top: 18px;
     display: flex;
