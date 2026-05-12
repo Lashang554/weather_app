@@ -1,6 +1,7 @@
 const apiKey = "8fbbc72b90998a693fe7240795cc65cd";
 const weatherEndpoint = "https://api.openweathermap.org/data/2.5/weather";
 const defaultCity = "Kathmandu";
+const requestTimeout = 10000;
 
 const formElement = document.querySelector(".search-form");
 const inputElement = document.querySelector(".city-input");
@@ -79,25 +80,39 @@ function buildCoordsWeatherUrl(latitude, longitude) {
 }
 
 async function fetchWeatherData(city) {
-    const response = await fetch(buildWeatherUrl(city));
-    const data = await response.json();
-
-    if (!response.ok) {
-        throw new Error(data.message || "Weather data is unavailable right now.");
-    }
+    const data = await requestWeather(buildWeatherUrl(city));
 
     return data;
 }
 
 async function fetchWeatherByCoords(latitude, longitude) {
-    const response = await fetch(buildCoordsWeatherUrl(latitude, longitude));
-    const data = await response.json();
-
-    if (!response.ok) {
-        throw new Error(data.message || "Weather data is unavailable right now.");
-    }
+    const data = await requestWeather(buildCoordsWeatherUrl(latitude, longitude));
 
     return data;
+}
+
+async function requestWeather(url) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), requestTimeout);
+
+    try {
+        const response = await fetch(url, { signal: controller.signal });
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Weather data is unavailable right now.");
+        }
+
+        return data;
+    } catch (error) {
+        if (error.name === "AbortError") {
+            throw new Error("The weather service took too long to respond.");
+        }
+
+        throw error;
+    } finally {
+        clearTimeout(timeoutId);
+    }
 }
 
 function formatDate(timestamp, timezoneOffset) {
