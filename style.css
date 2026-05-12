@@ -166,13 +166,14 @@ body {
 .additional-info {
     margin-top: 28px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
 }
 
 .wind-info,
 .humidity-info,
-.visibility-info {
+.visibility-info,
+.feels-info {
     min-height: 142px;
     display: flex;
     align-items: center;
@@ -199,7 +200,8 @@ body {
 
 .wind-level,
 .humidity-label,
-.visibility-label {
+.visibility-label,
+.feels-label {
     margin-top: 4px;
     color: var(--muted);
     font-size: 0.9rem;
@@ -215,15 +217,22 @@ body {
     }
 
     .additional-info {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .wind-info,
     .humidity-info,
-    .visibility-info {
+    .visibility-info,
+    .feels-info {
         min-height: 104px;
         flex-direction: row;
         justify-content: flex-start;
         text-align: left;
+    }
+}
+
+@media (max-width: 390px) {
+    .additional-info {
+        grid-template-columns: 1fr;
     }
 }

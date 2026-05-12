@@ -10,6 +10,7 @@ const temperature = document.querySelector(".temp");
 const windSpeed = document.querySelector(".wind-speed");
 const humidity = document.querySelector(".humidity");
 const visibility = document.querySelector(".visibility-distance");
+const feelsLike = document.querySelector(".feels-like");
 const descriptionIcon = document.querySelector(".description .material-icons");
 const descriptionText = document.querySelector(".description-text");
 const date = document.querySelector(".date");
@@ -93,6 +94,7 @@ function updateWeatherUI(data) {
     windSpeed.textContent = `${Math.round(data.wind.speed * 3.6)} km/h`;
     humidity.textContent = `${data.main.humidity}%`;
     visibility.textContent = formatVisibility(data.visibility);
+    feelsLike.textContent = `${Math.round(data.main.feels_like)}°C`;
     descriptionText.textContent = weather.description || "Weather";
     descriptionIcon.textContent = iconMap[weather.main] || "partly_cloudy_day";
     date.textContent = formatDate(data.dt, data.timezone);
