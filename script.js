@@ -5,6 +5,7 @@ const defaultCity = "Kathmandu";
 const formElement = document.querySelector(".search-form");
 const inputElement = document.querySelector(".city-input");
 const searchButton = document.querySelector(".search-btn");
+const locationButton = document.querySelector(".location-btn");
 const cityElement = document.querySelector(".city");
 const temperature = document.querySelector(".temp");
 const windSpeed = document.querySelector(".wind-speed");
@@ -41,6 +42,7 @@ function setStatus(message = "", isMuted = false) {
 
 function setLoading(isLoading) {
     searchButton.disabled = isLoading;
+    locationButton.disabled = isLoading;
     inputElement.disabled = isLoading;
     if (isLoading) {
         setStatus("Fetching the latest weather...", true);
@@ -57,8 +59,30 @@ function buildWeatherUrl(city) {
     return `${weatherEndpoint}?${params.toString()}`;
 }
 
+function buildCoordsWeatherUrl(latitude, longitude) {
+    const params = new URLSearchParams({
+        lat: latitude,
+        lon: longitude,
+        units: "metric",
+        appid: apiKey,
+    });
+
+    return `${weatherEndpoint}?${params.toString()}`;
+}
+
 async function fetchWeatherData(city) {
     const response = await fetch(buildWeatherUrl(city));
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Weather data is unavailable right now.");
+    }
+
+    return data;
+}
+
+async function fetchWeatherByCoords(latitude, longitude) {
+    const response = await fetch(buildCoordsWeatherUrl(latitude, longitude));
     const data = await response.json();
 
     if (!response.ok) {
@@ -121,9 +145,40 @@ async function loadWeather(city) {
     }
 }
 
+function loadCurrentLocationWeather() {
+    if (!navigator.geolocation) {
+        setStatus("Your browser does not support location lookup.");
+        return;
+    }
+
+    setLoading(true);
+    navigator.geolocation.getCurrentPosition(
+        async ({ coords }) => {
+            try {
+                const data = await fetchWeatherByCoords(coords.latitude, coords.longitude);
+                updateWeatherUI(data);
+                inputElement.value = data.name;
+                localStorage.setItem("lastWeatherCity", data.name);
+                setStatus("");
+            } catch (error) {
+                setStatus(`Could not load your location weather: ${error.message}`);
+            } finally {
+                setLoading(false);
+            }
+        },
+        () => {
+            setLoading(false);
+            setStatus("Location permission was denied or unavailable.");
+        },
+        { timeout: 10000 }
+    );
+}
+
 formElement.addEventListener("submit", (event) => {
     event.preventDefault();
     loadWeather(inputElement.value);
 });
+
+locationButton.addEventListener("click", loadCurrentLocationWeather);
 
 loadWeather(localStorage.getItem("lastWeatherCity") || defaultCity);
