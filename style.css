@@ -71,7 +71,8 @@ body {
     box-shadow: 0 0 0 4px rgba(0, 124, 137, 0.12);
 }
 
-.search-btn {
+.search-btn,
+.location-btn {
     width: 56px;
     border: none;
     border-radius: 8px;
@@ -81,12 +82,14 @@ body {
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.search-btn:hover {
+.search-btn:hover,
+.location-btn:hover {
     background: var(--accent-dark);
     transform: translateY(-1px);
 }
 
-.search-btn:disabled {
+.search-btn:disabled,
+.location-btn:disabled {
     cursor: wait;
     opacity: 0.72;
     transform: none;
