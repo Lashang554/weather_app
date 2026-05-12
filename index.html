@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <meta name="description" content="A responsive weather app with current conditions, humidity, wind, and visibility.">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="weather-app" aria-live="polite">
+        <form class="search-form" action="">
+            <label class="sr-only" for="city-input">Search city</label>
+            <input 
+                id="city-input"
+                class="city-input"
+                type="text" 
+                placeholder="Search city" 
+                autocomplete="address-level2"
+                spellcheck="false"
+            />
+            <button class="search-btn" type="submit" aria-label="Search weather">
+                <i class="material-icons">search</i>
+            </button>
+        </form>
+
+        <p class="status-message" role="status"></p>
+
+        <div class="city-date-section"> 
+            <h2 class="city">Kathmandu</h2>
+            <p class="date">Loading weather...</p>
+        </div>
+
+        <div class="temperature-info"> 
+            <div class="description"> 
+                <i class="material-icons">sunny</i>
+                <span class="description-text">Checking sky</span>
+            </div>
+            <div class="temp">--°C</div>
+        </div>
+
+        <div class="additional-info">
+            <div class="wind-info">
+                <i class="material-icons">air</i>
+                <div>
+                    <h3 class="wind-speed">4 Km/H</h3>
+                    <p class="wind-level">Wind</p>
+                </div>
+            </div>
+
+            <div class="humidity-info">
+                <i class="material-icons">water_drop</i>
+                <div>
+                    <h3 class="humidity">45%</h3>
+                    <p class="humidity-label">Humidity</p>
+                </div>
+            </div>
+
+            <div class="visibility-info">
+                <i class="material-icons">visibility</i>
+                <div>
+                    <h3 class="visibility-distance">4 Km</h3>
+                    <p class="visibility-label">Visibility</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
