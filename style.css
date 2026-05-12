@@ -196,14 +196,15 @@ body {
 .additional-info {
     margin-top: 28px;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 14px;
 }
 
 .wind-info,
 .humidity-info,
 .visibility-info,
-.feels-info {
+.feels-info,
+.pressure-info {
     min-height: 142px;
     display: flex;
     align-items: center;
@@ -224,14 +225,17 @@ body {
 
 .wind-speed,
 .humidity,
-.visibility-distance {
+.visibility-distance,
+.feels-like,
+.pressure {
     font-size: 1.15rem;
 }
 
 .wind-level,
 .humidity-label,
 .visibility-label,
-.feels-label {
+.feels-label,
+.pressure-label {
     margin-top: 4px;
     color: var(--muted);
     font-size: 0.9rem;
@@ -253,7 +257,8 @@ body {
     .wind-info,
     .humidity-info,
     .visibility-info,
-    .feels-info {
+    .feels-info,
+    .pressure-info {
         min-height: 104px;
         flex-direction: row;
         justify-content: flex-start;
