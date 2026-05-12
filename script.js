@@ -53,6 +53,10 @@ function setLoading(isLoading) {
     }
 }
 
+function normalizeCityName(city) {
+    return city.trim().replace(/\s+/g, " ");
+}
+
 function buildWeatherUrl(city) {
     const params = new URLSearchParams({
         q: city,
@@ -142,10 +146,15 @@ function updateUnitControls() {
 }
 
 async function loadWeather(city) {
-    const cleanCity = city.trim();
+    const cleanCity = normalizeCityName(city);
 
     if (!cleanCity) {
         setStatus("Please enter a city name.");
+        return;
+    }
+
+    if (cleanCity.length < 2) {
+        setStatus("Please enter at least two letters for a city.");
         return;
     }
 
@@ -153,6 +162,7 @@ async function loadWeather(city) {
         setLoading(true);
         const data = await fetchWeatherData(cleanCity);
         updateWeatherUI(data);
+        inputElement.value = cleanCity;
         localStorage.setItem("lastWeatherCity", cleanCity);
         setStatus("");
     } catch (error) {
