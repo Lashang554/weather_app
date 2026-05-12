@@ -16,6 +16,9 @@ const descriptionIcon = document.querySelector(".description .material-icons");
 const descriptionText = document.querySelector(".description-text");
 const date = document.querySelector(".date");
 const statusMessage = document.querySelector(".status-message");
+const unitButtons = document.querySelectorAll(".unit-btn");
+let currentUnit = localStorage.getItem("weatherUnit") || "metric";
+let currentWeatherData = null;
 
 const iconMap = {
     Thunderstorm: "thunderstorm",
@@ -52,7 +55,7 @@ function setLoading(isLoading) {
 function buildWeatherUrl(city) {
     const params = new URLSearchParams({
         q: city,
-        units: "metric",
+        units: currentUnit,
         appid: apiKey,
     });
 
@@ -63,7 +66,7 @@ function buildCoordsWeatherUrl(latitude, longitude) {
     const params = new URLSearchParams({
         lat: latitude,
         lon: longitude,
-        units: "metric",
+        units: currentUnit,
         appid: apiKey,
     });
 
@@ -112,16 +115,28 @@ function formatVisibility(meters) {
 
 function updateWeatherUI(data) {
     const weather = data.weather?.[0] || {};
+    const tempUnit = currentUnit === "metric" ? "°C" : "°F";
+    const windUnit = currentUnit === "metric" ? "km/h" : "mph";
+    const windValue = currentUnit === "metric" ? data.wind.speed * 3.6 : data.wind.speed;
 
+    currentWeatherData = data;
     cityElement.textContent = `${data.name}, ${data.sys.country}`;
-    temperature.textContent = `${Math.round(data.main.temp)}°C`;
-    windSpeed.textContent = `${Math.round(data.wind.speed * 3.6)} km/h`;
+    temperature.textContent = `${Math.round(data.main.temp)}${tempUnit}`;
+    windSpeed.textContent = `${Math.round(windValue)} ${windUnit}`;
     humidity.textContent = `${data.main.humidity}%`;
     visibility.textContent = formatVisibility(data.visibility);
-    feelsLike.textContent = `${Math.round(data.main.feels_like)}°C`;
+    feelsLike.textContent = `${Math.round(data.main.feels_like)}${tempUnit}`;
     descriptionText.textContent = weather.description || "Weather";
     descriptionIcon.textContent = iconMap[weather.main] || "partly_cloudy_day";
     date.textContent = formatDate(data.dt, data.timezone);
+}
+
+function updateUnitControls() {
+    unitButtons.forEach((button) => {
+        const isActive = button.dataset.unit === currentUnit;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+    });
 }
 
 async function loadWeather(city) {
@@ -181,4 +196,17 @@ formElement.addEventListener("submit", (event) => {
 
 locationButton.addEventListener("click", loadCurrentLocationWeather);
 
+unitButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        currentUnit = button.dataset.unit;
+        localStorage.setItem("weatherUnit", currentUnit);
+        updateUnitControls();
+
+        if (currentWeatherData) {
+            loadWeather(currentWeatherData.name);
+        }
+    });
+});
+
+updateUnitControls();
 loadWeather(localStorage.getItem("lastWeatherCity") || defaultCity);
